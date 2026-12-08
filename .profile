@@ -1,6 +1,7 @@
 sources=()
 paths=(
     "$HOME/.bun/bin"
+    "$HOME/.docker/bin"
     "$HOME/.duckdb/cli/latest"
     "$HOME/.lmstudio/bin"
     "$HOME/.local/bin"
