@@ -1,0 +1,20 @@
+{
+    "$schema": "https://opencode.ai/v2/cli.json",
+    "theme": {
+        "name": "nord"
+    },
+    "session": {
+        "markdown": "source"
+    },
+    "tabs": {
+        "mode": "off"
+    },
+    "attention": {
+        "notifications": true,
+        "sound": true
+    },
+    "plugins": [
+        "-opencode.sidebar.context",
+        "@tomdewildt/opencode-sidebar-context"
+    ]
+}
