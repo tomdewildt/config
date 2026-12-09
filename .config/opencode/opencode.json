@@ -4,6 +4,7 @@
     "@ex-machina/opencode-anthropic-auth@next",
     "@tomdewildt/opencode-sidebar-usage",
     "@tomdewildt/opencode-lsp",
+    "@tomdewildt/opencode-file-length",
     "@tomdewildt/opencode-language-rules"
   ]
 }
