@@ -5,6 +5,7 @@ paths=(
     "$HOME/.duckdb/cli/latest"
     "$HOME/.lmstudio/bin"
     "$HOME/.local/bin"
+    "$HOME/.opencode/bin"
     "$HOME/.gem/ruby/4.0.0/bin"
     "$HOME/.go/bin"
     "/opt/go/bin"
