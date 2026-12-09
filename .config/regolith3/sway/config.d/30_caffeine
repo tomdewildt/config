@@ -1,0 +1,2 @@
+## Session // Toggle Caffeine // <><Ctrl> c ##
+bindsym $mod+Ctrl+c exec --no-startup-id ~/.local/bin/caffeine
