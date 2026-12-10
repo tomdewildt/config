@@ -46,7 +46,7 @@
 !.config/opencode
 !.config/opencode/AGENTS.md
 !.config/opencode/cli.json
-!.config/opencode/opencode.json
+!.config/opencode/opencode.jsonc
 
 ### Petr ###
 !.config

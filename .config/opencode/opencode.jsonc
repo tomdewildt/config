@@ -1,0 +1,113 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    "@ex-machina/opencode-anthropic-auth@next",
+    "@tomdewildt/opencode-sidebar-usage",
+    "@tomdewildt/opencode-formatter",
+    "@tomdewildt/opencode-lsp",
+    "@tomdewildt/opencode-file-length",
+    "@tomdewildt/opencode-language-rules"
+  ],
+  "permissions": [
+    // Deny reading or writing sensitive files in shell commands
+    { "action": "shell", "resource": "* *.env.*", "effect": "deny" },
+    { "action": "shell", "resource": "* *.env.example", "effect": "allow" },
+    { "action": "shell", "resource": "* *.env.example *", "effect": "allow" },
+    { "action": "shell", "resource": "* *.tfvars.example", "effect": "allow" },
+    { "action": "shell", "resource": "* *.tfvars.example *", "effect": "allow" },
+    { "action": "shell", "resource": "* *.env", "effect": "deny" },
+    { "action": "shell", "resource": "* *.env *", "effect": "deny" },
+    { "action": "shell", "resource": "* *.tfvars", "effect": "deny" },
+    { "action": "shell", "resource": "* *.tfvars *", "effect": "deny" },
+
+    // Deny reading sensitive files with the read tool
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.tfvars", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "read", "resource": "*.tfvars.example", "effect": "allow" },
+
+    // Ask when force pushing
+    { "action": "shell", "resource": "git push *--force*", "effect": "ask" },
+    { "action": "shell", "resource": "rtk git push *--force*", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass git push *--force*", "effect": "ask" },
+    { "action": "shell", "resource": "git push -f *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk git push -f *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass git push -f *", "effect": "ask" },
+    { "action": "shell", "resource": "git push * -f", "effect": "ask" },
+    { "action": "shell", "resource": "rtk git push * -f", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass git push * -f", "effect": "ask" },
+    { "action": "shell", "resource": "git push * -f *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk git push * -f *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass git push * -f *", "effect": "ask" },
+    { "action": "shell", "resource": "git push *-fu*", "effect": "ask" },
+    { "action": "shell", "resource": "rtk git push *-fu*", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass git push *-fu*", "effect": "ask" },
+    { "action": "shell", "resource": "git push *-uf*", "effect": "ask" },
+    { "action": "shell", "resource": "rtk git push *-uf*", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass git push *-uf*", "effect": "ask" },
+    { "action": "shell", "resource": "git push * +*", "effect": "ask" },
+    { "action": "shell", "resource": "rtk git push * +*", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass git push * +*", "effect": "ask" },
+
+    // Ask when discarding uncommitted work
+    { "action": "shell", "resource": "git reset *--hard*", "effect": "ask" },
+    { "action": "shell", "resource": "rtk git reset *--hard*", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass git reset *--hard*", "effect": "ask" },
+    { "action": "shell", "resource": "git clean *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk git clean *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass git clean *", "effect": "ask" },
+    { "action": "shell", "resource": "git restore *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk git restore *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass git restore *", "effect": "ask" },
+    { "action": "shell", "resource": "git restore --staged *", "effect": "allow" },
+    { "action": "shell", "resource": "rtk git restore --staged *", "effect": "allow" },
+    { "action": "shell", "resource": "rtk bypass git restore --staged *", "effect": "allow" },
+    { "action": "shell", "resource": "git restore -S *", "effect": "allow" },
+    { "action": "shell", "resource": "rtk git restore -S *", "effect": "allow" },
+    { "action": "shell", "resource": "rtk bypass git restore -S *", "effect": "allow" },
+
+    // Ask when creating or merging pull requests
+    { "action": "shell", "resource": "gh pr create *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk gh pr create *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass gh pr create *", "effect": "ask" },
+    { "action": "shell", "resource": "gh pr merge *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk gh pr merge *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass gh pr merge *", "effect": "ask" },
+    { "action": "shell", "resource": "glab mr create *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk glab mr create *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass glab mr create *", "effect": "ask" },
+    { "action": "shell", "resource": "glab mr merge *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk glab mr merge *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass glab mr merge *", "effect": "ask" },
+
+    // Ask when deleting files or directories
+    { "action": "shell", "resource": "rm *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk rm *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass rm *", "effect": "ask" },
+    { "action": "shell", "resource": "find *-delete*", "effect": "ask" },
+    { "action": "shell", "resource": "rtk find *-delete*", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass find *-delete*", "effect": "ask" },
+
+    // Ask when publishing packages
+    { "action": "shell", "resource": "npm publish *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk npm publish *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass npm publish *", "effect": "ask" },
+
+    // Ask when making infrastructure changes
+    { "action": "shell", "resource": "terraform apply *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk terraform apply *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass terraform apply *", "effect": "ask" },
+    { "action": "shell", "resource": "terraform destroy *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk terraform destroy *", "effect": "ask" },
+    { "action": "shell", "resource": "rtk bypass terraform destroy *", "effect": "ask" },
+
+    // Deny when using sudo
+    { "action": "shell", "resource": "sudo *", "effect": "deny" },
+    { "action": "shell", "resource": "rtk sudo *", "effect": "deny" },
+    { "action": "shell", "resource": "rtk bypass sudo *", "effect": "deny" },
+
+    // Ask when reading or editing outside the project
+    { "action": "external_directory", "resource": "*", "effect": "ask" }
+  ]
+}
