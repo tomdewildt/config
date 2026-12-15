@@ -46,7 +46,12 @@
 !.config/opencode
 !.config/opencode/AGENTS.md
 !.config/opencode/cli.json
+!.config/opencode/commands
+!.config/opencode/commands/*.md
 !.config/opencode/opencode.jsonc
+!.config/opencode/skills
+!.config/opencode/skills/*
+!.config/opencode/skills/*/SKILL.md
 
 ### Petr ###
 !.config
