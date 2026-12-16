@@ -45,6 +45,8 @@
 !.config
 !.config/opencode
 !.config/opencode/AGENTS.md
+!.config/opencode/agents
+!.config/opencode/agents/*.md
 !.config/opencode/cli.json
 !.config/opencode/commands
 !.config/opencode/commands/*.md
