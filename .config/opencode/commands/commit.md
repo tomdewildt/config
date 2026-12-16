@@ -1,9 +1,5 @@
 ---
-description: Commit open changes in logical groups, matching the repo's commit style
+description: "Commit open changes in logical groups [filter], defaults to all changes"
 ---
 
-Load the `commit` skill and follow it, with these arguments from the user:
-
-```
-$ARGUMENTS
-```
+Load the `commit` skill and follow it, with these arguments from the user: `$ARGUMENTS`
