@@ -54,6 +54,8 @@
 !.config/opencode/skills
 !.config/opencode/skills/*
 !.config/opencode/skills/*/SKILL.md
+!.config/opencode/skills/*/scripts
+!.config/opencode/skills/*/scripts/*.sh
 
 ### Petr ###
 !.config
